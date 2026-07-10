@@ -1,0 +1,68 @@
+# Docker Compose 配置 — 智能合同审核 Agent 完整部署
+#
+# 包含三个服务：
+# 1. postgres  — PostgreSQL 16 数据库（合同审核数据 + LangGraph checkpoint + store）
+# 2. backend   — FastAPI 后端（合同审核图 + SSE 流式 + JWT 认证）
+# 3. frontend  — Vue 3 前端（合同审核对话界面）
+#
+# 使用方式：
+#   docker-compose up -d        # 启动所有服务
+#   docker-compose logs -f      # 查看日志
+#   docker-compose down          # 停止所有服务
+#
+# 前端访问：http://localhost
+# 后端 API：http://localhost:8000/docs（Swagger UI）
+
+services:
+  # ── PostgreSQL 数据库 ──
+  # 存储：contract_sessions/messages/decisions + LangGraph checkpoint/store 表
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smart_review_contract
+      POSTGRES_USER: review_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-review_pass_2026}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U review_user -d smart_review_contract"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── FastAPI 后端 ──
+  # 端口 8000，合同审核 SSE + JWT 认证 + 文件上传
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      POSTGRES_URI: postgresql://review_user:${POSTGRES_PASSWORD:-review_pass_2026}@postgres:5432/smart_review_contract
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - upload_data:/app/uploads
+    restart: unless-stopped
+
+  # ── Vue 3 前端 ──
+  # 端口 80，Nginx 反向代理
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  upload_data:

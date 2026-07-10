@@ -1,0 +1,314 @@
+/**
+ * @fileoverview 暗色主题基础样式
+ * @description 智能合同审核前端系统的全局基础样式文件，
+ *   采用类 DeepSeek 风格的暗色主题设计，以深蓝紫色调为基础，
+ *   辅以亮色文字和高对比度交互元素。
+ *   包含 CSS 变量定义、全局重置、字体配置、滚动条美化等。
+ * @author smart-review-contract 开源社区
+ * @license MIT
+ */
+
+/* ========== CSS 变量定义 ========== */
+
+:root {
+  /* --- 主色调 --- */
+  /** 主背景色：深蓝紫色调 */
+  --color-bg-primary: #1a1a2e;
+  /** 次级背景色：稍浅的深蓝紫，用于卡片/面板 */
+  --color-bg-secondary: #16213e;
+  /** 三级背景色：更浅的深蓝，用于输入框/代码块 */
+  --color-bg-tertiary: #0f3460;
+  /** 高亮背景色：悬浮/选中状态 */
+  --color-bg-hover: #1e3a5f;
+  /** 侧边栏/导航背景色 */
+  --color-bg-sidebar: #0d1b2a;
+
+  /* --- 文字色 --- */
+  /** 主文字色：浅灰白色 */
+  --color-text-primary: #e0e0e0;
+  /** 次级文字色：中灰，用于辅助说明 */
+  --color-text-secondary: #a0a0b0;
+  /** 淡色文字：用于时间戳、标签等 */
+  --color-text-muted: #6a6a80;
+  /** 链接文字色 */
+  --color-text-link: #5dade2;
+  /** 思考过程文字色：偏蓝紫 */
+  --color-text-thinking: #7e57c2;
+
+  /* --- 边框色 --- */
+  /** 默认边框色 */
+  --color-border: #2a2a4a;
+  /** 高亮边框色 */
+  --color-border-hover: #3a3a6a;
+  /** 输入框焦点边框色 */
+  --color-border-focus: #5dade2;
+
+  /* --- 功能色 --- */
+  /** 成功/通过色：翠绿 */
+  --color-success: #2ecc71;
+  /** 警告色：橙黄 */
+  --color-warning: #f39c12;
+  /** 错误/拒绝色：红色 */
+  --color-error: #e74c3c;
+  /** 信息色：蓝色 */
+  --color-info: #5dade2;
+  /** 低风险色：绿色 */
+  --color-risk-low: #2ecc71;
+  /** 中风险色：黄色 */
+  --color-risk-medium: #f39c12;
+  /** 高风险色：红色 */
+  --color-risk-high: #e74c3c;
+  /** 严重风险色：深红 */
+  --color-risk-critical: #c0392b;
+
+  /* --- 阴影 --- */
+  /** 卡片阴影 */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  /** 悬浮阴影 */
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+  /** 弹出层阴影 */
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.6);
+
+  /* --- 圆角 --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* --- 字体 --- */
+  /** 主字体：中文优先的系统字体栈 */
+  --font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /** 等宽字体：用于代码/数据展示 */
+  --font-family-mono: "JetBrains Mono", "Fira Code", "Source Code Pro", Consolas, monospace;
+  /** 正文字号 */
+  --font-size-base: 14px;
+  /** 小字号 */
+  --font-size-sm: 12px;
+  /** 大字号 */
+  --font-size-lg: 16px;
+  /** 标题字号 */
+  --font-size-xl: 20px;
+  /** 超大标题字号 */
+  --font-size-2xl: 24px;
+
+  /* --- 间距 --- */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* --- 动画 --- */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ========== 全局重置 ========== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== 链接样式 ========== */
+
+a {
+  color: var(--color-text-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-info);
+}
+
+/* ========== 滚动条美化 ========== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ========== 按钮基础样式 ========== */
+
+button {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+}
+
+button:hover {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-border-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/** 主要操作按钮 */
+.btn-primary {
+  background-color: var(--color-info);
+  color: #ffffff;
+  border-color: var(--color-info);
+}
+
+.btn-primary:hover {
+  background-color: #4a90d9;
+}
+
+/** 成功操作按钮 */
+.btn-success {
+  background-color: var(--color-success);
+  color: #ffffff;
+  border-color: var(--color-success);
+}
+
+.btn-success:hover {
+  background-color: #27ae60;
+}
+
+/** 拒绝/危险操作按钮 */
+.btn-danger {
+  background-color: var(--color-error);
+  color: #ffffff;
+  border-color: var(--color-error);
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+/* ========== 输入框基础样式 ========== */
+
+input,
+textarea,
+select {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: border-color var(--transition-fast);
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-border-focus);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ========== 卡片基础样式 ========== */
+
+.card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ========== 动画辅助 ========== */
+
+/** 淡入动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-normal);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/** 滑入动画 */
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.slide-enter-from {
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.slide-leave-to {
+  transform: translateY(-10px);
+  opacity: 0;
+}
+
+/* ========== 通用工具类 ========== */
+
+/** 隐藏但保留可访问性 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/** 文字截断 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/** 等宽字体 */
+.text-mono {
+  font-family: var(--font-family-mono);
+}
